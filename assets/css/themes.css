@@ -1,0 +1,868 @@
+/**
+ * Sara Tex ERP - Complete Enterprise Theme Architecture
+ * 
+ * Themes supported:
+ * 1. Default (Classic Enterprise Navy)
+ * 2. Ocean (Teal & Deep Cyan)
+ * 3. Emerald (Forest Green & Mint)
+ * 4. Royal (Royal Purple & Violet)
+ * 5. Slate (Minimal Steel & Blue-Gray)
+ * 6. Amber (Warm Bronze & Gold)
+ * 7. Rose (Crimson & Rose Wine)
+ * 8. Indigo (Electric Indigo & Tech Violet)
+ * 9. Colorblind (High-Contrast CVD Accessible with distinct shapes/patterns)
+ * 
+ * ALL themes support both LIGHT and DARK modes!
+ */
+
+/* =========================================================================
+   1. Base Light Mode (Default Theme: Classic Enterprise Navy)
+   ========================================================================= */
+:root,
+[data-theme="default"][data-mode="light"],
+[data-mode="light"] {
+  color-scheme: light;
+  --mode: light;
+
+  /* Brand / Primary */
+  --primary: #1e3a8a;
+  --primary-hover: #1e40af;
+  --primary-active: #172554;
+  --primary-light: #eff6ff;
+  --primary-subtle: #dbeafe;
+  --primary-dark: #172554;
+  --primary-contrast: #ffffff;
+
+  /* Surfaces & Backgrounds */
+  --bg-app: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #eef2f6;
+
+  /* Borders */
+  --border-color: #e2e8f0;
+  --border-color-subtle: #edf2f7;
+  --border-color-strong: #cbd5e1;
+  --border-color-hover: #94a3b8;
+
+  /* Typography Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-tertiary: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Functional Status Colors */
+  --success: #059669;
+  --success-hover: #047857;
+  --success-light: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-contrast: #ffffff;
+
+  --warning: #d97706;
+  --warning-hover: #b45309;
+  --warning-light: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-contrast: #ffffff;
+
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-light: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-contrast: #ffffff;
+
+  --info: #0284c7;
+  --info-hover: #0369a1;
+  --info-light: #f0f9ff;
+  --info-border: #bae6fd;
+  --info-contrast: #ffffff;
+
+  /* Sidebar */
+  --sidebar-bg: #1e3a8a;
+  --sidebar-text: #ffffff;
+  --sidebar-text-muted: rgba(255, 255, 255, 0.75);
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.12);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.22);
+  --sidebar-active-border: #60a5fa;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+
+  /* Focus & Glow */
+  --focus-ring: 0 0 0 3px rgba(30, 58, 138, 0.22);
+
+  /* Legacy Bridge */
+  --primary-color: var(--primary);
+  --danger-color: var(--danger);
+  --edit-color: var(--warning);
+  --save-color: var(--success);
+  --add-color: var(--info);
+  --page-bg: var(--bg-app);
+  --surface: var(--bg-surface);
+  --card-bg: var(--bg-surface);
+  --bg-color: var(--bg-app);
+  --background-color: var(--bg-app);
+  --text: var(--text-primary);
+  --text-color: var(--text-primary);
+  --primary-color: var(--primary);
+  --border: var(--border-color);
+  --font: var(--font-family-base);
+}
+
+/* =========================================================================
+   2. Base Dark Mode (Default Theme Dark)
+   ========================================================================= */
+:root[data-theme="dark"],
+:root[data-mode="dark"],
+[data-theme="default"][data-mode="dark"],
+[data-mode="dark"] {
+  color-scheme: dark;
+  --mode: dark;
+
+  /* Brand / Primary */
+  --primary: #2563eb;
+  --primary-hover: #3b82f6;
+  --primary-active: #1d4ed8;
+  --primary-light: rgba(59, 130, 246, 0.15);
+  --primary-subtle: rgba(59, 130, 246, 0.25);
+  --primary-dark: #1d4ed8;
+  --primary-contrast: #ffffff;
+
+  /* Surfaces & Backgrounds - Slate 900 / Slate 800 / Slate 700 / Slate 850 Hierarchy */
+  --bg-app: #0f172a;               /* Deep slate canvas (NOT pitch black #000) */
+  --bg-surface: #1e293b;           /* Rich card surface (Slate 800) */
+  --bg-surface-elevated: #334155;  /* Elevated dialog/popover surface (Slate 700) */
+  --bg-subtle: #141f32;            /* Input/subtle container (Slate 850) */
+  --bg-muted: #243147;             /* Muted containers and headers */
+
+  /* High-Contrast Accessible Borders */
+  --border-color: #334155;         /* Crisp structural border */
+  --border-color-subtle: #223044;  /* Subtle divider */
+  --border-color-strong: #475569;  /* Strong border for tables, headers */
+  --border-color-hover: #64748b;   /* Hover border */
+
+  /* Typography Colors - High readability */
+  --text-primary: #f8fafc;         /* Slate 50 - crisp primary text */
+  --text-secondary: #cbd5e1;       /* Slate 300 - clear secondary text */
+  --text-muted: #94a3b8;           /* Slate 400 - readable muted text */
+  --text-tertiary: #64748b;        /* Slate 500 - placeholder text */
+  --text-inverse: #0f172a;
+
+  /* Functional Status Colors - Balanced for Dark Backgrounds */
+  --success: #10b981;
+  --success-hover: #34d399;
+  --success-light: rgba(16, 185, 129, 0.16);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-contrast: #ffffff;
+
+  --warning: #f59e0b;
+  --warning-hover: #fbbf24;
+  --warning-light: rgba(245, 158, 11, 0.16);
+  --warning-border: rgba(245, 158, 11, 0.35);
+  --warning-contrast: #ffffff;
+
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+  --danger-light: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(239, 68, 68, 0.35);
+  --danger-contrast: #ffffff;
+
+  --info: #38bdf8;
+  --info-hover: #7dd3fc;
+  --info-light: rgba(56, 189, 248, 0.16);
+  --info-border: rgba(56, 189, 248, 0.35);
+  --info-contrast: #0f172a;
+
+  /* Sidebar in Dark Mode */
+  --sidebar-bg: #0b1120;
+  --sidebar-text: #f8fafc;
+  --sidebar-text-muted: #94a3b8;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  --sidebar-active-bg: rgba(59, 130, 246, 0.22);
+  --sidebar-active-border: #60a5fa;
+  --sidebar-border: #1e293b;
+
+  /* Shadows override for Dark Mode */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.65);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.75);
+
+  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.35);
+
+  /* Legacy Bridge & Aliases in Dark Mode */
+  --primary-color: var(--primary);
+  --danger-color: var(--danger);
+  --edit-color: var(--warning);
+  --save-color: var(--success);
+  --add-color: var(--info);
+  --page-bg: var(--bg-app);
+  --surface: var(--bg-surface);
+  --card-bg: var(--bg-surface);
+  --bg-color: var(--bg-app);
+  --text: var(--text-primary);
+  --border: var(--border-color);
+  --font: var(--font-family-base);
+}
+
+/* =========================================================================
+   3. Theme 1: Ocean (Teal / Cyan / Deep Sea)
+   ========================================================================= */
+/* Ocean Light */
+[data-theme="ocean"] {
+  --primary: #0891b2;
+  --primary-hover: #0e7490;
+  --primary-active: #155e75;
+  --primary-light: #ecfeff;
+  --primary-subtle: #cffafe;
+  --primary-dark: #164e63;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #f0f9fa;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f6fcfe;
+  --border-color: #cde7ec;
+  --border-color-subtle: #e4f3f6;
+
+  --sidebar-bg: #0e4e61;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #38bdf8;
+  --focus-ring: 0 0 0 3px rgba(8, 145, 178, 0.25);
+}
+/* Ocean Dark */
+[data-theme="ocean"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="ocean"] {
+  --primary: #06b6d4;
+  --primary-hover: #22d3ee;
+  --primary-active: #0891b2;
+  --primary-light: rgba(6, 182, 212, 0.15);
+  --primary-subtle: rgba(6, 182, 212, 0.25);
+  --primary-contrast: #081318;
+
+  --bg-app: #081318;
+  --bg-surface: #0e1e26;
+  --bg-surface-elevated: #162c38;
+  --bg-subtle: #0b1820;
+  --border-color: #1a3644;
+  --border-color-subtle: #122530;
+
+  --sidebar-bg: #07151c;
+  --sidebar-active-bg: rgba(6, 182, 212, 0.22);
+  --sidebar-active-border: #22d3ee;
+  --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.35);
+}
+
+/* =========================================================================
+   4. Theme 2: Emerald (Green / Jade / Forest)
+   ========================================================================= */
+/* Emerald Light */
+[data-theme="emerald"] {
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-active: #065f46;
+  --primary-light: #ecfdf5;
+  --primary-subtle: #d1fae5;
+  --primary-dark: #064e3b;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #f1f8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f7fbf9;
+  --border-color: #cfe6dc;
+  --border-color-subtle: #e5f3ed;
+
+  --sidebar-bg: #064e3b;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #34d399;
+  --focus-ring: 0 0 0 3px rgba(5, 150, 105, 0.25);
+}
+/* Emerald Dark */
+[data-theme="emerald"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="emerald"] {
+  --primary: #10b981;
+  --primary-hover: #34d399;
+  --primary-active: #059669;
+  --primary-light: rgba(16, 185, 129, 0.15);
+  --primary-subtle: rgba(16, 185, 129, 0.25);
+  --primary-contrast: #081611;
+
+  --bg-app: #081611;
+  --bg-surface: #0e241c;
+  --bg-surface-elevated: #15352a;
+  --bg-subtle: #0b1c16;
+  --border-color: #1a4234;
+  --border-color-subtle: #122f25;
+
+  --sidebar-bg: #061711;
+  --sidebar-active-bg: rgba(16, 185, 129, 0.22);
+  --sidebar-active-border: #34d399;
+  --focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
+
+/* =========================================================================
+   5. Theme 3: Royal (Royal Purple / Imperial Violet)
+   ========================================================================= */
+/* Royal Light */
+[data-theme="royal"] {
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-active: #5b21b6;
+  --primary-light: #f5f3ff;
+  --primary-subtle: #ede9fe;
+  --primary-dark: #4c1d95;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #f7f5fc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #fbf9fe;
+  --border-color: #ded7f5;
+  --border-color-subtle: #eeeafb;
+
+  --sidebar-bg: #4c1d95;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #a78bfa;
+  --focus-ring: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+/* Royal Dark */
+[data-theme="royal"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="royal"] {
+  --primary: #7c3aed;
+  --primary-hover: #8b5cf6;
+  --primary-active: #6d28d9;
+  --primary-light: rgba(139, 92, 246, 0.15);
+  --primary-subtle: rgba(139, 92, 246, 0.25);
+  --primary-contrast: #ffffff;
+
+  --bg-app: #100b1d;
+  --bg-surface: #1a132e;
+  --bg-surface-elevated: #241a40;
+  --bg-subtle: #140e25;
+  --border-color: #312356;
+  --border-color-subtle: #23193e;
+
+  --sidebar-bg: #0c0817;
+  --sidebar-active-bg: rgba(139, 92, 246, 0.22);
+  --sidebar-active-border: #a78bfa;
+  --focus-ring: 0 0 0 3px rgba(139, 92, 246, 0.35);
+}
+
+/* =========================================================================
+   6. Theme 4: Slate (Minimal Steel & Gray Enterprise)
+   ========================================================================= */
+/* Slate Light */
+[data-theme="slate"] {
+  --primary: #475569;
+  --primary-hover: #334155;
+  --primary-active: #1e293b;
+  --primary-light: #f8fafc;
+  --primary-subtle: #f1f5f9;
+  --primary-dark: #0f172a;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-color-subtle: #e2e8f0;
+
+  --sidebar-bg: #1e293b;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.16);
+  --sidebar-active-border: #94a3b8;
+  --focus-ring: 0 0 0 3px rgba(71, 85, 105, 0.25);
+}
+/* Slate Dark */
+[data-theme="slate"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="slate"] {
+  --primary: #94a3b8;
+  --primary-hover: #cbd5e1;
+  --primary-active: #64748b;
+  --primary-light: rgba(148, 163, 184, 0.15);
+  --primary-subtle: rgba(148, 163, 184, 0.25);
+  --primary-contrast: #0f172a;
+
+  --bg-app: #0b0f14;
+  --bg-surface: #141b24;
+  --bg-surface-elevated: #1e2733;
+  --bg-subtle: #0f151e;
+  --border-color: #273444;
+  --border-color-subtle: #1c2633;
+
+  --sidebar-bg: #0e131a;
+  --sidebar-active-bg: rgba(148, 163, 184, 0.2);
+  --sidebar-active-border: #cbd5e1;
+  --focus-ring: 0 0 0 3px rgba(148, 163, 184, 0.35);
+}
+
+/* =========================================================================
+   7. Theme 5: Amber (Warm Bronze / Gold / Terracotta)
+   ========================================================================= */
+/* Amber Light */
+[data-theme="amber"] {
+  --primary: #b45309;
+  --primary-hover: #92400e;
+  --primary-active: #78350f;
+  --primary-light: #fffbeb;
+  --primary-subtle: #fef3c7;
+  --primary-dark: #78350f;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #fdfaf5;
+  --border-color: #e9decb;
+  --border-color-subtle: #f3ece0;
+
+  --sidebar-bg: #78350f;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #f59e0b;
+  --focus-ring: 0 0 0 3px rgba(180, 83, 9, 0.25);
+}
+/* Amber Dark */
+[data-theme="amber"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="amber"] {
+  --primary: #f59e0b;
+  --primary-hover: #fbbf24;
+  --primary-active: #d97706;
+  --primary-light: rgba(245, 158, 11, 0.15);
+  --primary-subtle: rgba(245, 158, 11, 0.25);
+  --primary-contrast: #140e06;
+
+  --bg-app: #140e06;
+  --bg-surface: #22170b;
+  --bg-surface-elevated: #302111;
+  --bg-subtle: #1a1208;
+  --border-color: #442f18;
+  --border-color-subtle: #2f2010;
+
+  --sidebar-bg: #120c05;
+  --sidebar-active-bg: rgba(245, 158, 11, 0.22);
+  --sidebar-active-border: #fbbf24;
+  --focus-ring: 0 0 0 3px rgba(245, 158, 11, 0.35);
+}
+
+/* =========================================================================
+   8. Theme 6: Rose (Crimson / Burgundy / Soft Rose)
+   ========================================================================= */
+/* Rose Light */
+[data-theme="rose"] {
+  --primary: #be123c;
+  --primary-hover: #9f1239;
+  --primary-active: #881337;
+  --primary-light: #fff1f2;
+  --primary-subtle: #ffe4e6;
+  --primary-dark: #881337;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #fcf4f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #fdf8f9;
+  --border-color: #f1cfd5;
+  --border-color-subtle: #f8e5e9;
+
+  --sidebar-bg: #881337;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #fb7185;
+  --focus-ring: 0 0 0 3px rgba(190, 18, 60, 0.25);
+}
+/* Rose Dark */
+[data-theme="rose"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="rose"] {
+  --primary: #e11d48;
+  --primary-hover: #f43f5e;
+  --primary-active: #be123c;
+  --primary-light: rgba(244, 63, 94, 0.15);
+  --primary-subtle: rgba(244, 63, 94, 0.25);
+  --primary-contrast: #ffffff;
+
+  --bg-app: #16080b;
+  --bg-surface: #240d13;
+  --bg-surface-elevated: #33141b;
+  --bg-subtle: #1c0a0f;
+  --border-color: #4a1926;
+  --border-color-subtle: #33111a;
+
+  --sidebar-bg: #130709;
+  --sidebar-active-bg: rgba(244, 63, 94, 0.22);
+  --sidebar-active-border: #fb7185;
+  --focus-ring: 0 0 0 3px rgba(244, 63, 94, 0.35);
+}
+
+/* =========================================================================
+   9. Theme 7: Indigo (Modern Tech Indigo / Ultramarine)
+   ========================================================================= */
+/* Indigo Light */
+[data-theme="indigo"] {
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --primary-active: #312e81;
+  --primary-light: #eef2ff;
+  --primary-subtle: #e0e7ff;
+  --primary-dark: #312e81;
+  --primary-contrast: #ffffff;
+
+  --bg-app: #f4f5fc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f9faff;
+  --border-color: #d7dbf5;
+  --border-color-subtle: #ebeefa;
+
+  --sidebar-bg: #312e81;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+  --sidebar-active-border: #818cf8;
+  --focus-ring: 0 0 0 3px rgba(67, 56, 202, 0.25);
+}
+/* Indigo Dark */
+[data-theme="indigo"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="indigo"] {
+  --primary: #4f46e5;
+  --primary-hover: #6366f1;
+  --primary-active: #4338ca;
+  --primary-light: rgba(99, 102, 241, 0.15);
+  --primary-subtle: rgba(99, 102, 241, 0.25);
+  --primary-contrast: #ffffff;
+
+  --bg-app: #0b0c1a;
+  --bg-surface: #14152b;
+  --bg-surface-elevated: #1e1f3d;
+  --bg-subtle: #0f1020;
+  --border-color: #2b2d56;
+  --border-color-subtle: #1e1f3d;
+
+  --sidebar-bg: #090a16;
+  --sidebar-active-bg: rgba(99, 102, 241, 0.22);
+  --sidebar-active-border: #818cf8;
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
+
+/* =========================================================================
+   10. Theme 8: Color Blind Accessible Theme (CVD-Friendly)
+   Engineered for Protanopia, Deuteranopia & Tritanopia
+   Relies on High Contrast, Distinctive Hues (Navy/Orange/Teal/Purple),
+   Bold Borders, Distinct Shapes & Explicit Text Indicators.
+   ========================================================================= */
+/* Color Blind Light */
+[data-theme="colorblind"] {
+  --primary: #005ab5;        /* Clear accessible blue */
+  --primary-hover: #004080;
+  --primary-active: #002b57;
+  --primary-light: #e6f0fa;
+  --primary-subtle: #cce0f5;
+  --primary-dark: #002b57;
+  --primary-contrast: #ffffff;
+
+  /* Use Distinct Hues instead of Red/Green */
+  --success: #00796b;        /* Deep distinct Teal instead of pure grass green */
+  --success-hover: #004d40;
+  --success-light: #e0f2f1;
+  --success-border: #004d40;
+  --success-contrast: #ffffff;
+
+  --warning: #d97706;        /* Golden amber */
+  --warning-hover: #b45309;
+  --warning-light: #fff8e1;
+  --warning-border: #8d4f00;
+  --warning-contrast: #ffffff;
+
+  --danger: #dc2626;         /* Vermilion/magenta with clear contrast */
+  --danger-hover: #991b1b;
+  --danger-light: #ffebee;
+  --danger-border: #b71c1c;
+  --danger-contrast: #ffffff;
+
+  --info: #0284c7;           /* Sky blue */
+  --info-hover: #0369a1;
+  --info-light: #e1f5fe;
+  --info-border: #0277bd;
+  --info-contrast: #ffffff;
+
+  --bg-app: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-subtle: #f0f2f5;
+  --border-color: #8c9ba5;   /* High contrast borders */
+  --border-color-subtle: #b0bec5;
+  --border-color-strong: #37474f;
+
+  --text-primary: #000000;   /* Max contrast black */
+  --text-secondary: #263238;
+  --text-muted: #455a64;
+
+  --sidebar-bg: #003366;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.24);
+  --sidebar-active-border: #ffcc00; /* Distinct gold accent */
+  --focus-ring: 0 0 0 4px #ffbf00;  /* High visibility amber focus ring */
+}
+/* Color Blind Dark */
+[data-theme="colorblind"][data-mode="dark"],
+:root[data-theme="dark"][data-theme-name="colorblind"] {
+  --primary: #409eff;
+  --primary-hover: #66b1ff;
+  --primary-active: #1d72d2;
+  --primary-light: rgba(64, 158, 255, 0.2);
+  --primary-subtle: rgba(64, 158, 255, 0.3);
+  --primary-contrast: #0a0e14;
+
+  --success: #26a69a;        /* Bright teal */
+  --success-hover: #4db6ac;
+  --success-light: rgba(38, 166, 154, 0.22);
+  --success-border: #4db6ac;
+  --success-contrast: #ffffff;
+
+  --warning: #ffb300;        /* Vivid amber */
+  --warning-hover: #ffc107;
+  --warning-light: rgba(255, 179, 0, 0.22);
+  --warning-border: #ffca28;
+  --warning-contrast: #000000;
+
+  --danger: #ff5252;         /* Vivid vermilion */
+  --danger-hover: #ff867f;
+  --danger-light: rgba(255, 82, 82, 0.22);
+  --danger-border: #ff867f;
+  --danger-contrast: #ffffff;
+
+  --info: #4fc3f7;
+  --info-hover: #81d4fa;
+  --info-light: rgba(79, 195, 247, 0.22);
+  --info-border: #81d4fa;
+  --info-contrast: #000000;
+
+  --bg-app: #0a0e14;
+  --bg-surface: #121820;
+  --bg-surface-elevated: #1a2330;
+  --bg-subtle: #0e141c;
+  --border-color: #4a5c6e;   /* Strong contrast border */
+  --border-color-subtle: #334150;
+  --border-color-strong: #78909c;
+
+  --text-primary: #ffffff;   /* Pure white */
+  --text-secondary: #e0e6ed;
+  --text-muted: #b0bec5;
+
+  --sidebar-bg: #070c12;
+  --sidebar-active-bg: rgba(64, 158, 255, 0.25);
+  --sidebar-active-border: #ffc107;
+  --focus-ring: 0 0 0 4px #ffc107;
+}
+
+/* Colorblind Visual Enhancements: High contrast indicators & patterns */
+[data-theme="colorblind"] .badge-success,
+[data-theme="colorblind"] .alert-success,
+[data-theme="colorblind"] .success {
+  border-left: 5px solid var(--success) !important;
+  font-weight: 700 !important;
+}
+[data-theme="colorblind"] .badge-danger,
+[data-theme="colorblind"] .alert-danger,
+[data-theme="colorblind"] .error {
+  border-left: 5px double var(--danger) !important;
+  font-weight: 700 !important;
+}
+[data-theme="colorblind"] .badge-warning,
+[data-theme="colorblind"] .alert-warning {
+  border-left: 5px dashed var(--warning) !important;
+  font-weight: 700 !important;
+}
+/* =========================================================================
+   10. Theme: الوضع التعديلي (Custom / User-Controlled Complete Color System)
+   Central Design Tokens -> Theme Engine -> Shared Components -> Entire Application
+   ========================================================================= */
+[data-theme="custom"],
+:root[data-theme="custom"],
+:root[data-theme-name="custom"],
+:root[data-mode="custom"],
+html[data-theme="custom"],
+html[data-mode="custom"],
+body[data-theme="custom"],
+[data-mode="custom"] {
+  color-scheme: normal;
+  --mode: custom;
+  /* Surfaces & Backgrounds */
+  --bg-app: var(--custom-bg-app, #f4f6f9);
+  --page-bg: var(--custom-bg-app, #f4f6f9);
+  --bg-color: var(--custom-bg-app, #f4f6f9);
+  --bg-surface: var(--custom-bg-surface, #ffffff);
+  --bg-surface-elevated: var(--custom-bg-surface, #ffffff);
+  --card-bg: var(--custom-bg-surface, #ffffff);
+  --surface: var(--custom-bg-surface, #ffffff);
+  --bg-subtle: var(--custom-bg-subtle, #eef2f6);
+  --bg-muted: var(--custom-secondary-bg, #e2e8f0);
+
+  /* Sidebar */
+  --sidebar-bg: var(--custom-sidebar-bg, #1e3a8a);
+  --sidebar-text: var(--custom-sidebar-text, #ffffff);
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.1);
+  --sidebar-active-bg: rgba(255, 255, 255, 0.2);
+
+  /* Primary Button & Brand */
+  --primary: var(--custom-primary, #1e3a8a);
+  --primary-color: var(--custom-primary, #1e3a8a);
+  --primary-hover: var(--custom-accent-color, #3b82f6);
+  --primary-contrast: var(--custom-primary-contrast, #ffffff);
+  --primary-light: rgba(30, 58, 138, 0.12);
+  --primary-subtle: rgba(30, 58, 138, 0.2);
+
+  /* Action Buttons */
+  --add-color: var(--custom-add-color, #2563eb);
+  --edit-color: var(--custom-edit-color, #d97706);
+  --save-color: var(--custom-save-color, #059669);
+  --danger-color: var(--custom-danger-color, #dc2626);
+  --print-btn-color: var(--custom-print-color, #475569);
+  --print-btn-contrast: var(--custom-print-contrast, #ffffff);
+  --btn-secondary-bg: var(--custom-secondary-bg, #e2e8f0);
+
+  /* Status Colors */
+  --success: var(--custom-status-success, var(--custom-save-color, #059669));
+  --success-contrast: var(--custom-success-contrast, #ffffff);
+  --warning: var(--custom-status-warning, var(--custom-edit-color, #d97706));
+  --warning-contrast: var(--custom-warning-contrast, #ffffff);
+  --danger: var(--custom-status-danger, var(--custom-danger-color, #dc2626));
+  --danger-contrast: var(--custom-danger-contrast, #ffffff);
+  --info: var(--custom-status-info, var(--custom-add-color, #0284c7));
+  --info-contrast: var(--custom-info-contrast, #ffffff);
+
+  /* Form Controls & Borders */
+  --input-bg: var(--custom-input-bg, #ffffff);
+  --border-color: var(--custom-border-color, #cbd5e1);
+  --border-color-strong: var(--custom-border-color, #94a3b8);
+  --border-color-subtle: var(--custom-border-color, #e2e8f0);
+
+  /* Typography & Visual Accents */
+  --text-primary: var(--custom-text-primary, #0f172a);
+  --text-secondary: var(--custom-text-secondary, #475569);
+  --heading-color: var(--custom-heading-color, var(--custom-text-primary, #0f172a));
+  --icon-color: var(--custom-icon-color, var(--custom-primary, #1e3a8a));
+  --link-color: var(--custom-link-color, var(--custom-primary, #1e3a8a));
+  --accent-color: var(--custom-accent-color, #3b82f6);
+  --hover-bg: var(--custom-hover-bg, rgba(0, 0, 0, 0.05));
+  --bg-hover: var(--custom-hover-bg, var(--custom-secondary-bg, #e2e8f0));
+  --focus-ring: 0 0 0 3px var(--custom-focus-color, rgba(59, 130, 246, 0.35));
+}
+
+/* Headings in Custom Theme */
+[data-theme="custom"] h1,
+[data-theme="custom"] h2,
+[data-theme="custom"] h3,
+[data-theme="custom"] h4,
+[data-theme="custom"] .page-title,
+[data-theme="custom"] .card-title {
+  color: var(--heading-color) !important;
+}
+
+/* Icons & Links in Custom Theme */
+[data-theme="custom"] a:not(.btn):not(.sidebar-link):not(.dropdown-item) {
+  color: var(--link-color);
+}
+[data-theme="custom"] a:not(.btn):not(.sidebar-link):not(.dropdown-item):hover {
+  color: var(--accent-color);
+}
+
+[data-theme="custom"] .page-header h1 i,
+[data-theme="custom"] .page-header .page-title i,
+[data-theme="custom"] .card-header i,
+[data-theme="custom"] label i {
+  color: var(--icon-color);
+}
+
+/* Input Fields in Custom Theme */
+[data-theme="custom"] input[type="text"],
+[data-theme="custom"] input[type="password"],
+[data-theme="custom"] input[type="email"],
+[data-theme="custom"] input[type="number"],
+[data-theme="custom"] input[type="date"],
+[data-theme="custom"] select,
+[data-theme="custom"] textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Cards & Containers in Custom Theme */
+[data-theme="custom"] .card,
+[data-theme="custom"] .stat-card,
+[data-theme="custom"] .table-card,
+[data-theme="custom"] .table-container,
+[data-theme="custom"] .global-hub-card,
+[data-theme="custom"] .single-factory-hub,
+[data-mode="custom"] .card,
+[data-mode="custom"] .stat-card,
+[data-mode="custom"] .table-card,
+[data-mode="custom"] .table-container,
+[data-mode="custom"] .global-hub-card,
+[data-mode="custom"] .single-factory-hub {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Button & Action Overrides in Custom Theme */
+[data-theme="custom"] .btn-primary,
+[data-mode="custom"] .btn-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-contrast) !important;
+}
+[data-theme="custom"] .btn-add,
+[data-theme="custom"] .role-add,
+[data-mode="custom"] .btn-add,
+[data-mode="custom"] .role-add {
+  background-color: var(--add-color) !important;
+  color: var(--add-contrast, #ffffff) !important;
+}
+[data-theme="custom"] .btn-edit,
+[data-theme="custom"] .role-edit,
+[data-mode="custom"] .btn-edit,
+[data-mode="custom"] .role-edit {
+  background-color: var(--edit-color) !important;
+  color: var(--edit-contrast, #ffffff) !important;
+}
+[data-theme="custom"] .btn-delete,
+[data-theme="custom"] .btn-danger,
+[data-theme="custom"] .role-danger,
+[data-mode="custom"] .btn-delete,
+[data-mode="custom"] .btn-danger,
+[data-mode="custom"] .role-danger {
+  background-color: var(--danger-color) !important;
+  color: var(--danger-contrast, #ffffff) !important;
+}
+[data-theme="custom"] .btn-save,
+[data-theme="custom"] .role-save,
+[data-mode="custom"] .btn-save,
+[data-mode="custom"] .role-save {
+  background-color: var(--save-color) !important;
+  color: var(--save-contrast, #ffffff) !important;
+}
+[data-theme="custom"] .btn-print,
+[data-theme="custom"] .role-print,
+[data-mode="custom"] .btn-print,
+[data-mode="custom"] .role-print {
+  background-color: var(--print-btn-color, #475569) !important;
+  color: var(--print-btn-contrast, #ffffff) !important;
+}
+[data-theme="custom"] .btn-secondary,
+[data-mode="custom"] .btn-secondary {
+  background-color: var(--btn-secondary-bg, #e2e8f0) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme="custom"] .sidebar,
+[data-mode="custom"] .sidebar {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+}
+[data-theme="custom"] body,
+[data-mode="custom"] body,
+[data-theme="custom"] .app-wrapper,
+[data-mode="custom"] .app-wrapper,
+[data-theme="custom"] .main-content,
+[data-mode="custom"] .main-content {
+  background-color: var(--bg-app) !important;
+  color: var(--text-primary) !important;
+}
+

@@ -1,0 +1,16 @@
+/**
+ * Sara Tex ERP - Master Design System Application Stylesheet
+ * Single Entry Point Aggregating Modular Design System Files
+ */
+
+@import url('variables.css');
+@import url('themes.css');
+@import url('reset.css');
+@import url('typography.css');
+@import url('layout.css');
+@import url('buttons.css');
+@import url('forms.css');
+@import url('tables.css');
+@import url('components.css');
+@import url('responsive.css');
+@import url('print.css');

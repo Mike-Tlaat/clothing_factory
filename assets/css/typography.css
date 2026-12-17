@@ -1,0 +1,256 @@
+/**
+ * Sara Tex ERP - Typography System
+ * Highly legible Arabic + English typography with Tabular Numbers for ERP & Financial Data
+ */
+
+body, button, input, select, textarea {
+  font-family: var(--font-family-base);
+}
+
+/* Headings scale */
+h1, .h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.01em;
+}
+
+h2, .h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+h3, .h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-base);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+h4, .h4 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+h5, .h5 {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+h6, .h6 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+/* =========================================================================
+   2. Body, Paragraphs, Lead & Captions
+   ========================================================================= */
+p, .body-text {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.lead {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+/* Labels */
+label,
+.form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  line-height: var(--line-height-tight);
+  user-select: none;
+  margin-bottom: var(--space-1);
+}
+
+label.required::after,
+.required-mark {
+  content: " *";
+  color: var(--danger);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Helper Text & Form Hints */
+small,
+.helper-text,
+.form-text,
+.form-hint,
+.help-block {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-muted);
+  line-height: var(--line-height-base);
+  display: block;
+  margin-top: var(--space-1);
+}
+
+/* Captions */
+caption,
+.caption,
+.table-caption,
+figcaption {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  line-height: var(--line-height-base);
+  padding: var(--space-2) 0;
+  text-align: right;
+}
+
+/* Muted & Secondary Text */
+.muted-text,
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-tertiary {
+  color: var(--text-tertiary) !important;
+}
+
+/* Code & Monospace */
+code, kbd, samp {
+  font-family: var(--font-family-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-muted);
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Page Headers & Subtitles */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-2);
+}
+
+.page-header .page-header-content,
+.page-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.page-header h1,
+.page-header .page-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  line-height: var(--line-height-tight);
+}
+
+.page-header h1 i,
+.page-header .page-title i {
+  color: var(--primary);
+  font-size: 1.05em;
+}
+
+.page-header .subtitle,
+.page-header .page-subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: 2px;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.page-actions,
+.top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Tabular numbers for financial precision */
+table,
+.number,
+.font-mono,
+.c-num,
+.amount,
+.balance-span,
+.total,
+input[type="number"],
+input[type="date"],
+input[type="time"] {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-mono {
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.05em;
+  font-size: 0.9em;
+}
+
+/* Text utility classes */
+.text-xs { font-size: var(--font-size-xs) !important; }
+.text-sm { font-size: var(--font-size-sm) !important; }
+.text-base { font-size: var(--font-size-base) !important; }
+.text-lg { font-size: var(--font-size-lg) !important; }
+.text-xl { font-size: var(--font-size-xl) !important; }
+
+.font-normal { font-weight: var(--font-weight-regular) !important; }
+.font-medium { font-weight: var(--font-weight-medium) !important; }
+.font-semibold { font-weight: var(--font-weight-semibold) !important; }
+.font-bold { font-weight: var(--font-weight-bold) !important; }
+.font-extrabold { font-weight: var(--font-weight-extrabold) !important; }
+
+.text-primary { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.text-brand { color: var(--primary) !important; }
+.text-success { color: var(--success) !important; }
+.text-warning { color: var(--warning) !important; }
+.text-danger { color: var(--danger) !important; }
+.text-info { color: var(--info) !important; }
+
+.text-center { text-align: center !important; }
+.text-start { text-align: right !important; }
+.text-end { text-align: left !important; }
+.text-nowrap { white-space: nowrap !important; }

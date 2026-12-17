@@ -1,0 +1,1236 @@
+/**
+ * Sara Tex ERP - Unified Enterprise Printing System v2.0
+ * =====================================================
+ * Production-Ready | Total Light Mode Isolation | Professional Print Identity
+ * Portrait/Landscape adaptive | Multi-page management | Batch print support
+ *
+ * Sections:
+ *  1. Print Orientation Dialog (Screen)
+ *  2. @page defaults
+ *  3. Screen Preview Mode (Light Theme Force)
+ *  4. @media print — Complete Print Stylesheet
+ *     4a. Total Theme Isolation
+ *     4b. UI Element Removal
+ *     4c. Layout Reset
+ *     4d. Unified Print Header & Brand Identity
+ *     4e. Typography & Heading Hierarchy
+ *     4f. Tables Architecture
+ *     4g. Cards, Sections & Boxes
+ *     4h. Grand Totals & KPI Cards
+ *     4i. Badges
+ *     4j. Notes & Bullets
+ *     4k. Signatures & Footer
+ *     4l. Page Break Management
+ *     4m. Batch/Duplex Printing
+ *     4n. Orientation-Specific Rules
+ */
+
+/* ==========================================================================
+   1. PRINT ORIENTATION DIALOG — Screen-Only Styles & Complete Isolation
+   ========================================================================== */
+#saraTexPrintDialogRoot,
+#saraTexPrintDialogRoot *,
+.sara-print-overlay,
+.sara-print-dialog,
+.sara-print-dialog * {
+  box-sizing: border-box !important;
+}
+
+.sara-print-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 200ms ease, visibility 200ms ease !important;
+}
+.sara-print-overlay.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.sara-print-dialog {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) scale(0.95) !important;
+  z-index: 99999 !important;
+  width: 95% !important;
+  max-width: 520px !important;
+  max-height: 92vh !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 200ms ease, visibility 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  outline: none !important;
+}
+.sara-print-dialog.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+.sara-print-dialog-inner {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 92vh !important;
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+  color: #0f172a !important;
+}
+
+/* Reset buttons inside print dialog to avoid global button/forms pollution */
+.sara-print-dialog button {
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  white-space: normal;
+  line-height: normal;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  font-family: inherit;
+}
+
+/* Dialog Header */
+.sara-print-dialog-header {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: #f8fafc !important;
+}
+.sara-print-dialog-title-wrap {
+  flex: 1 !important;
+}
+.sara-print-dialog-title {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  line-height: 1.3 !important;
+}
+.sara-print-dialog-title i {
+  color: #2563eb !important;
+  font-size: 1.1rem !important;
+}
+.sara-print-dialog-subtitle {
+  margin: 4px 0 0 !important;
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+.sara-print-dialog-close {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #64748b !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.9rem !important;
+  flex-shrink: 0 !important;
+  transition: all 150ms ease !important;
+}
+.sara-print-dialog-close:hover {
+  background: #fee2e2 !important;
+  border-color: #f87171 !important;
+  color: #dc2626 !important;
+  transform: scale(1.05) !important;
+}
+
+/* Dialog Body */
+.sara-print-dialog-body {
+  padding: 18px 20px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+.sara-print-orient-section {
+  width: 100% !important;
+}
+.sara-print-orient-label {
+  display: block !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #334155 !important;
+  margin-bottom: 10px !important;
+}
+.sara-print-orient-cards {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+/* Orientation Card */
+.sara-print-orient-card {
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 16px 10px 14px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  transition: all 180ms ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  height: auto !important;
+  min-height: 165px !important;
+  width: 100% !important;
+  user-select: none !important;
+  outline: none !important;
+  line-height: normal !important;
+  white-space: normal !important;
+}
+.sara-print-orient-card:hover {
+  border-color: #93c5fd !important;
+  background: #f8fafc !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08) !important;
+}
+.sara-print-orient-card.selected {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15), 0 4px 12px rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Page Preview Icon */
+.sara-orient-preview {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 65px !important;
+  width: 100% !important;
+}
+.sara-orient-page-icon {
+  width: 44px !important;
+  height: 58px !important;
+  border: 2px solid #94a3b8 !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 6px 4px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06) !important;
+  transition: all 180ms ease !important;
+}
+.sara-orient-page-landscape {
+  width: 58px !important;
+  height: 44px !important;
+}
+.sara-print-orient-card.selected .sara-orient-page-icon {
+  border-color: #2563eb !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25) !important;
+}
+.sara-orient-line {
+  width: 80% !important;
+  height: 2px !important;
+  background: #cbd5e1 !important;
+  border-radius: 1px !important;
+}
+.sara-orient-line-short {
+  width: 55% !important;
+}
+.sara-print-orient-card.selected .sara-orient-line {
+  background: #93c5fd !important;
+}
+.sara-orient-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+.sara-orient-name {
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  color: #1e293b !important;
+  line-height: 1.3 !important;
+  display: block !important;
+}
+.sara-print-orient-card.selected .sara-orient-name {
+  color: #1d4ed8 !important;
+}
+.sara-orient-desc {
+  font-size: 0.72rem !important;
+  color: #64748b !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  display: block !important;
+}
+
+/* Advanced Settings Row */
+.sara-print-advanced-row {
+  display: flex !important;
+  gap: 12px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid #e2e8f0 !important;
+  width: 100% !important;
+}
+.sara-print-adv-group {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+.sara-print-adv-group label {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}
+.sara-print-adv-group select {
+  box-sizing: border-box !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  width: 100% !important;
+  padding: 6px 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  font-family: inherit !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  cursor: pointer !important;
+  transition: border-color 150ms ease !important;
+}
+.sara-print-adv-group select:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  background-color: #ffffff !important;
+}
+
+/* Dialog Footer */
+.sara-print-dialog-footer {
+  padding: 14px 20px !important;
+  border-top: 1px solid #e2e8f0 !important;
+  display: flex !important;
+  gap: 10px !important;
+  justify-content: flex-end !important;
+  background: #f8fafc !important;
+}
+.sara-print-btn {
+  box-sizing: border-box !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 22px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 150ms ease !important;
+}
+.sara-print-btn-primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25) !important;
+}
+.sara-print-btn-primary:hover {
+  background: #1d4ed8 !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+.sara-print-btn-cancel {
+  background: #ffffff !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.sara-print-btn-cancel:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .sara-print-orient-cards {
+    grid-template-columns: 1fr !important;
+  }
+  .sara-print-advanced-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .sara-print-dialog-footer {
+    flex-direction: column !important;
+  }
+  .sara-print-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* ==========================================================================
+   1b. MEASUREMENT SANDBOX FOR DUPLEX PRINTING ENGINE (SCREEN MEASUREMENT)
+   ========================================================================== */
+.sara-tex-measure-sandbox {
+  position: fixed !important;
+  left: -99999px !important;
+  top: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -99999 !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.sara-tex-measure-sandbox .card,
+.sara-tex-measure-sandbox .print-batch-unit,
+.sara-tex-measure-sandbox .employee-report,
+.sara-tex-measure-sandbox .factory-report,
+.sara-tex-measure-sandbox section {
+  box-shadow: none !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+  margin-bottom: 0 !important;
+  background: #ffffff !important;
+}
+
+.sara-tex-measure-sandbox table,
+.sara-tex-measure-sandbox .print-clean-table,
+.sara-tex-measure-sandbox .data-table,
+.sara-tex-measure-sandbox .sal-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 8pt !important;
+  color: #000000 !important;
+  margin-bottom: 8px !important;
+}
+
+.sara-tex-measure-sandbox th,
+.sara-tex-measure-sandbox td {
+  border: 1px solid #94a3b8 !important;
+  padding: 3px 5px !important;
+  font-size: 8pt !important;
+  line-height: 1.35 !important;
+  box-sizing: border-box !important;
+}
+
+.sara-tex-measure-sandbox thead {
+  display: table-header-group !important;
+}
+
+.sara-tex-measure-sandbox h1 { font-size: 13pt !important; margin: 0 0 6px 0 !important; line-height: 1.3 !important; }
+.sara-tex-measure-sandbox h2 { font-size: 11pt !important; margin: 6px 0 4px 0 !important; line-height: 1.3 !important; }
+.sara-tex-measure-sandbox h3 { font-size: 10pt !important; margin: 6px 0 4px 0 !important; line-height: 1.3 !important; }
+
+.sara-tex-measure-sandbox .print-kpi-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+.sara-tex-measure-sandbox .print-kpi-cell,
+.sara-tex-measure-sandbox .print-kpi-box {
+  padding: 5px 8px !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.sara-tex-measure-sandbox .print-signatures-block {
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  margin-top: 24px !important;
+  padding-top: 16px !important;
+}
+
+.sara-tex-measure-sandbox .print-signature-box,
+.sara-tex-measure-sandbox .print-sig-col {
+  flex: 1 !important;
+  text-align: center !important;
+}
+
+.sara-tex-measure-sandbox .print-signature-line,
+.sara-tex-measure-sandbox .sig-line {
+  border-top: 1.5px solid #334155 !important;
+  padding-top: 8px !important;
+  margin-top: 40px !important;
+}
+
+/* Landscape orientation adjustment in sandbox */
+.sara-tex-measure-sandbox[data-print-orientation="landscape"] table,
+.sara-tex-measure-sandbox[data-print-orientation="landscape"] th,
+.sara-tex-measure-sandbox[data-print-orientation="landscape"] td {
+  font-size: 9pt !important;
+  padding: 4px 7px !important;
+}
+
+/* Gender-based batch filtering on screen */
+body[data-print-group="male"] .report-group[data-group="female"],
+body[data-print-group="female"] .report-group[data-group="male"] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   2. @PAGE DEFAULT
+   ========================================================================== */
+@page {
+  size: auto;
+  margin: 10mm;
+}
+
+
+/* ==========================================================================
+   3. SCREEN PREVIEW MODE — Force Light Paper Aesthetics
+   ========================================================================== */
+body.print-preview-mode,
+.invoice-print-view,
+.raw-materials-print-page,
+.sal-page {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --card-bg: #ffffff;
+  --surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --heading-color: #0f172a;
+  --border-color: #e2e8f0;
+}
+
+
+/* ==========================================================================
+   4. @MEDIA PRINT — Complete Physical Print Stylesheet
+   ========================================================================== */
+@media print {
+
+  /* ---- 4a. TOTAL PRINT THEME ISOLATION (ALWAYS LIGHT MODE) ---- */
+  :root,
+  html,
+  body,
+  [data-theme],
+  [data-mode],
+  [data-bs-theme] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif !important;
+
+    /* Override dark theme CSS variables */
+    --bg-app: #ffffff !important;
+    --page-bg: #ffffff !important;
+    --bg-color: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --card-bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --bg-subtle: #f8fafc !important;
+    --text-primary: #000000 !important;
+    --text-color: #000000 !important;
+    --text-secondary: #1e293b !important;
+    --text-muted: #475569 !important;
+    --heading-color: #000000 !important;
+    --border-color: #94a3b8 !important;
+  }
+
+
+  /* ---- 4b. REMOVE ALL INTERACTIVE & SCREEN-ONLY UI ---- */
+  .sidebar,
+  .sidebar-overlay,
+  .sidebar-actions,
+  .sidebar-brand,
+  .sidebar-nav,
+  .hamburger,
+  .no-print,
+  .no-capture,
+  .btn,
+  .button,
+  button,
+  .dark-toggle-btn,
+  .theme-picker-btn,
+  .theme-picker-modal,
+  .app-confirm-modal,
+  .modal-backdrop,
+  .app-modal,
+  .search-form,
+  .filter-form,
+  .toolbar-card,
+  .date-filter-card,
+  .invoices-filter-toolbar,
+  .search-box,
+  .toolbar-search-box,
+  .top-actions,
+  .page-actions,
+  .action-bar,
+  .hub-buttons-wrap,
+  .tabs,
+  .tab-nav,
+  .pagination,
+  .pagination-wrapper,
+  .dropdown-menu,
+  .spinner,
+  .loading-spinner,
+  .skeleton,
+  .skeleton-box,
+  .back-link,
+  .actions-cell,
+  .sal-active-badge,
+  .btn-excl,
+  .c-act,
+  .app-bar,
+  .help-drawer,
+  .help-drawer-backdrop,
+  th:last-child:has(.actions-cell),
+  td:last-child:has(.actions-cell),
+  form:not(.print-include),
+  #saraTexPrintDialogRoot,
+  .sara-print-overlay,
+  .sara-print-dialog,
+  #sara-tex-print-toolbar,
+  .print-measurement-sandbox,
+  .sara-tex-measure-sandbox {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Excluded table rows */
+  tr.excluded {
+    display: none !important;
+  }
+
+
+  /* ---- 4c. LAYOUT RESET & CONTAINER UNLOCK ---- */
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .content,
+  #spa-content,
+  main,
+  .settings-container,
+  .container-main,
+  .sal-shell,
+  .sal-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+
+  /* ---- 4d. UNIFIED PRINT HEADER & BRAND IDENTITY ---- */
+  .print-unified-header {
+    width: 100% !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 0 10px 0 !important;
+    border-bottom: 2.5px solid #0f172a !important;
+    text-align: center !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .print-header-brand {
+    flex-shrink: 0 !important;
+  }
+
+  .print-brand-logo,
+  img.print-logo,
+  .sal-logo {
+    display: block !important;
+    max-height: 55px !important;
+    max-width: 130px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto 4px !important;
+  }
+
+  .print-header-titles {
+    text-align: center !important;
+  }
+
+  .print-factory-name,
+  .sal-factory-name {
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin: 0 0 2px 0 !important;
+  }
+
+  .print-doc-title,
+  .sal-title {
+    font-size: 13pt !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 0 3px 0 !important;
+  }
+
+  .print-doc-subtitle {
+    font-size: 8.5pt !important;
+    color: #475569 !important;
+    margin: 0 !important;
+  }
+
+  .print-header-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    font-size: 8pt !important;
+    color: #334155 !important;
+    margin-top: 4px !important;
+  }
+
+  .print-meta-badge {
+    display: inline-block !important;
+    padding: 2px 8px !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    font-weight: 600 !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-header-employee-hero {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 6px auto 6px auto !important;
+    padding: 4px 16px !important;
+    background: #f8fafc !important;
+    border: 1.5px solid #0f172a !important;
+    border-radius: 6px !important;
+    text-align: center !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-header-employee-hero .emp-hero-label {
+    font-size: 11pt !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+  }
+
+  .print-header-employee-hero .emp-hero-name {
+    font-size: 16pt !important;
+    font-weight: 900 !important;
+    color: #000000 !important;
+  }
+
+  .summary-calc-table {
+    font-size: 10.5pt !important;
+    border: 1.5px solid #000000 !important;
+    margin-top: 4px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .summary-calc-table td {
+    padding: 6px 12px !important;
+    font-size: 10.5pt !important;
+  }
+
+  .summary-calc-table td.font-mono {
+    font-size: 11pt !important;
+    font-weight: 800 !important;
+  }
+
+
+  /* ---- 4e. TYPOGRAPHY & HEADING HIERARCHY ---- */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000000 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1 { font-size: 13pt !important; margin: 0 0 8px 0 !important; }
+  h2 { font-size: 11pt !important; margin: 8px 0 6px 0 !important; }
+  h3 { font-size: 10pt !important; margin: 6px 0 4px 0 !important; }
+  h4 { font-size: 9pt !important; margin: 4px 0 3px 0 !important; }
+
+  p, span, div, label, a {
+    color: #000000 !important;
+  }
+
+
+  /* ---- 4f. TABLES ARCHITECTURE ---- */
+  table,
+  .data-table,
+  .table-striped,
+  .sal-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.5pt !important;
+    color: #000000 !important;
+    margin-bottom: 8px !important;
+    table-layout: auto !important;
+    background: #ffffff !important;
+  }
+
+  /* Repeat table headers on every printed page */
+  thead {
+    display: table-header-group !important;
+  }
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  /* Prevent row splitting across pages */
+  tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .sal-row.excluded {
+    display: none !important;
+  }
+
+  th, td {
+    border: 1px solid #94a3b8 !important;
+    padding: 4px 6px !important;
+    color: #000000 !important;
+    background: transparent !important;
+    vertical-align: middle !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.35 !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    text-align: inherit !important;
+    font-size: 8pt !important;
+    border-bottom: 2px solid #64748b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  tfoot tr td {
+    background-color: #f8fafc !important;
+    font-weight: 700 !important;
+    border-top: 2px solid #64748b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Monospace numbers & tabular alignment */
+  .font-mono,
+  .c-num,
+  .c-net,
+  td[dir="ltr"],
+  .currency-val {
+    font-family: 'Segoe UI', Tahoma, Consolas, monospace !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    direction: ltr !important;
+    text-align: end !important;
+  }
+
+  /* Nested tables */
+  table.nested-table {
+    margin: 2px 0 !important;
+    font-size: 7.5pt !important;
+  }
+  table.nested-table th {
+    background-color: #e2e8f0 !important;
+    padding: 2px 4px !important;
+  }
+  table.nested-table td {
+    padding: 2px 4px !important;
+  }
+
+
+  /* ---- 4g. CARDS, SECTIONS & BOXES ---- */
+  .card,
+  .ui-card,
+  .box,
+  .section,
+  .table-card,
+  .table-wrap,
+  .invoice-sheet,
+  .report-card,
+  .sal-section {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 3px !important;
+    padding: 6px 10px !important;
+    margin: 0 0 10px 0 !important;
+    background: #ffffff !important;
+    break-inside: auto !important;
+  }
+
+
+  /* ---- 4h. GRAND TOTALS & KPI CARDS ---- */
+  .metrics-grid,
+  .sal-cards,
+  .stat-grid,
+  .print-kpi-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .stat-card,
+  .sal-card,
+  .metric-card,
+  .print-kpi-box {
+    flex: 1 1 auto !important;
+    min-width: 100px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 4px !important;
+    padding: 5px 8px !important;
+    text-align: center !important;
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .net-salary,
+  .sal-final,
+  .sal-total,
+  .grand-total-box {
+    border: 2px solid #0f172a !important;
+    background: #f8fafc !important;
+    padding: 6px 12px !important;
+    margin: 8px 0 !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-weight: 700 !important;
+    font-size: 10.5pt !important;
+    color: #0f172a !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+
+  /* ---- 4i. BADGES ---- */
+  .badge,
+  .badge-success,
+  .badge-danger,
+  .badge-warning,
+  .badge-info,
+  .badge-neutral {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #475569 !important;
+    box-shadow: none !important;
+    font-size: 7.5pt !important;
+    padding: 1px 5px !important;
+  }
+
+
+  /* ---- 4j. NOTES & BULLETS ---- */
+  .smart-notes-header,
+  .smart-notes-actions,
+  .smart-notes-hint,
+  .smart-notes-count {
+    display: none !important;
+  }
+
+  .smart-notes-wrapper {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    margin: 0 !important;
+  }
+
+  .notes-bullet-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    text-align: right !important;
+    direction: rtl !important;
+  }
+
+  .note-bullet-item {
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+  }
+
+  .note-bullet-dot {
+    width: 4px !important;
+    height: 4px !important;
+    min-width: 4px !important;
+    min-height: 4px !important;
+    background: #000000 !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .note-empty-dash {
+    color: #475569 !important;
+  }
+
+
+  /* ---- 4k. SIGNATURES & FOOTER ---- */
+  .print-signatures-block {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    margin-top: 24px !important;
+    padding-top: 16px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-signature-box,
+  .print-sig-col {
+    flex: 1 !important;
+    text-align: center !important;
+    min-width: 120px !important;
+  }
+
+  .print-sig-col .sig-title {
+    font-size: 9.5pt !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    margin-bottom: 35px !important;
+  }
+
+  .print-signature-line,
+  .sig-line {
+    border-top: 1.5px dashed #334155 !important;
+    padding-top: 8px !important;
+    margin-top: 40px !important;
+    font-size: 8.5pt !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    width: 75% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .day-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px 8px !important;
+    margin-right: 4px !important;
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 4px !important;
+    font-size: 8.5pt !important;
+    font-weight: 800 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Page counters via CSS (best-effort; real counters need browser support) */
+  .print-page-footer {
+    text-align: center !important;
+    font-size: 7.5pt !important;
+    color: #64748b !important;
+    padding-top: 6px !important;
+    border-top: 1px solid #e2e8f0 !important;
+    margin-top: 12px !important;
+  }
+
+
+  /* ---- 4l. PAGE BREAK MANAGEMENT ---- */
+  /* Keep headings with their content */
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Prevent breaking inside important blocks */
+  .print-keep-together,
+  .invoice-sheet,
+  .print-kpi-grid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+
+  /* ---- 4m. BATCH/DUPLEX PRINTING ---- */
+  /* Gender-based batch filtering */
+  body[data-print-group="male"] .report-group[data-group="female"],
+  body[data-print-group="female"] .report-group[data-group="male"] {
+    display: none !important;
+  }
+
+  /* Reset margin on batch units in print to avoid phantom spacing */
+  .print-batch-unit,
+  .factory-report,
+  .employee-report,
+  .report-card {
+    margin-bottom: 0 !important;
+  }
+
+  /* Blank verso balancing page for duplex printing */
+  .print-duplex-blank-page {
+    display: block !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    height: 10px !important;
+    min-height: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  .print-duplex-blank-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .print-duplex-blank-watermark {
+    font-size: 8.5pt !important;
+    color: #cbd5e1 !important;
+    text-align: center !important;
+    font-style: italic !important;
+    user-select: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Each report unit starts on a fresh page (recto for duplex).
+     This works universally across containers, wrapper divs (.report-group), and sibling elements. */
+  .print-report,
+  .print-batch-unit,
+  .factory-report,
+  .employee-report,
+  .report-card {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+
+  /* ---- 4n. ORIENTATION-SPECIFIC RULES ---- */
+  /* Portrait — tighter table layout */
+  body[data-print-orientation="portrait"] table,
+  body[data-print-orientation="portrait"] .data-table {
+    font-size: 8pt !important;
+  }
+  body[data-print-orientation="portrait"] th,
+  body[data-print-orientation="portrait"] td {
+    padding: 3px 5px !important;
+  }
+
+  /* Landscape — more room, slightly larger text */
+  body[data-print-orientation="landscape"] table,
+  body[data-print-orientation="landscape"] .data-table {
+    font-size: 9pt !important;
+  }
+  body[data-print-orientation="landscape"] th,
+  body[data-print-orientation="landscape"] td {
+    padding: 4px 7px !important;
+  }
+}
+
+/* ==========================================================================
+   5. .print-only & Duplex Blank — Hidden on screen, visible on paper
+   ========================================================================== */
+.print-only,
+.print-duplex-blank-page {
+  display: none !important;
+}
+@media print {
+  .print-only,
+  .print-duplex-blank-page {
+    display: block !important;
+  }
+}
+

@@ -1,0 +1,318 @@
+/**
+ * Sara Tex ERP - Standardized Enterprise Button System
+ * Unified Heights, Radii, Typography, Gap, States & Micro-interactions
+ */
+
+/* =========================================================================
+   1. Base Button Class
+   ========================================================================= */
+.btn,
+button,
+input[type="submit"],
+input[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--btn-height, 42px);
+  min-width: 90px;
+  padding: 0 var(--space-4);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--radius-sm);
+  border: var(--border-width, 1px) var(--border-style, solid) transparent;
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  box-shadow: var(--shadow-xs);
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.btn:hover,
+button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  filter: brightness(1.06);
+}
+
+.btn:active,
+button:active,
+input[type="submit"]:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn:disabled,
+button:disabled,
+input[type="submit"]:disabled,
+.btn.disabled {
+  opacity: var(--disabled-opacity, 0.58);
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Selected / Active State */
+.btn.active,
+.btn.is-active,
+.btn.selected,
+.btn[aria-pressed="true"] {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  filter: brightness(0.92);
+}
+
+/* Loading State */
+.btn.is-loading,
+.btn.loading,
+.btn-loading {
+  position: relative !important;
+  pointer-events: none !important;
+  color: transparent !important;
+}
+
+.btn.is-loading::after,
+.btn.loading::after,
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  border: 2px solid #ffffff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btnSpinnerRotate 0.6s linear infinite;
+}
+
+@keyframes btnSpinnerRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.btn i,
+button i {
+  font-size: 1.05em;
+  line-height: 0;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover i {
+  transform: scale(1.08);
+}
+
+/* =========================================================================
+   2. Button Size Variants
+   ========================================================================= */
+.btn-sm,
+.btn-small {
+  height: var(--btn-height-sm, 34px);
+  min-width: 70px;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  gap: var(--space-1);
+  border-radius: var(--radius-xs);
+}
+
+.btn-md {
+  height: var(--btn-height, 42px);
+  min-width: 90px;
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.btn-lg,
+.btn-large {
+  height: var(--btn-height-lg, 48px);
+  min-width: 120px;
+  padding: 0 var(--space-6);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-md);
+  gap: var(--space-3);
+}
+
+.btn-icon {
+  width: var(--btn-height, 42px);
+  min-width: var(--btn-height, 42px);
+  height: var(--btn-height, 42px);
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.btn-icon.btn-sm {
+  width: var(--btn-height-sm, 34px);
+  min-width: var(--btn-height-sm, 34px);
+  height: var(--btn-height-sm, 34px);
+}
+
+.btn-block,
+.btn-full {
+  width: 100% !important;
+}
+
+/* =========================================================================
+   3. Color & Role Variants
+   ========================================================================= */
+/* Primary */
+.btn-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-contrast) !important;
+  border-color: transparent !important;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+/* Secondary */
+.btn-secondary {
+  background-color: var(--btn-secondary-bg, var(--bg-muted)) !important;
+  color: var(--btn-secondary-text, var(--text-secondary)) !important;
+  border-color: var(--border-color) !important;
+}
+.btn-secondary:hover {
+  background-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Success / Save */
+.btn-success,
+.btn-save,
+.role-save {
+  background-color: var(--save-color, var(--success)) !important;
+  color: var(--save-contrast, var(--success-contrast, #ffffff)) !important;
+  border-color: transparent !important;
+}
+.btn-success:hover,
+.btn-save:hover,
+.role-save:hover {
+  background-color: var(--save-hover, var(--success-hover)) !important;
+}
+
+/* Warning / Edit */
+.btn-warning,
+.btn-edit,
+.role-edit {
+  background-color: var(--edit-color, var(--warning)) !important;
+  color: var(--edit-contrast, var(--warning-contrast, #ffffff)) !important;
+  border-color: transparent !important;
+}
+.btn-warning:hover,
+.btn-edit:hover,
+.role-edit:hover {
+  background-color: var(--edit-hover, var(--warning-hover)) !important;
+}
+
+/* Danger / Delete */
+.btn-danger,
+.btn-delete,
+.role-danger {
+  background-color: var(--danger-color, var(--danger)) !important;
+  color: var(--danger-contrast, var(--danger-contrast, #ffffff)) !important;
+  border-color: transparent !important;
+}
+.btn-danger:hover,
+.btn-delete:hover,
+.role-danger:hover {
+  background-color: var(--danger-hover) !important;
+}
+
+/* Info / Add */
+.btn-info,
+.btn-add,
+.role-add {
+  background-color: var(--add-color, var(--info)) !important;
+  color: var(--add-contrast, var(--info-contrast, #ffffff)) !important;
+  border-color: transparent !important;
+}
+.btn-info:hover,
+.btn-add:hover,
+.role-add:hover {
+  background-color: var(--add-hover, var(--info-hover)) !important;
+}
+
+/* Print */
+.btn-print,
+.role-print {
+  background-color: var(--print-btn-color, #475569) !important;
+  color: var(--print-btn-contrast, #ffffff) !important;
+  border-color: transparent !important;
+}
+.btn-print:hover,
+.role-print:hover {
+  filter: brightness(1.12) !important;
+}
+
+/* Outline */
+.btn-outline {
+  background-color: transparent !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-outline:hover {
+  background-color: var(--primary-light) !important;
+}
+
+/* Ghost */
+.btn-ghost {
+  background-color: transparent !important;
+  color: var(--text-secondary) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.btn-ghost:hover {
+  background-color: var(--bg-muted) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Link Button */
+.btn-link {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--primary) !important;
+  padding: 0 !important;
+  min-width: auto !important;
+  height: auto !important;
+  text-decoration: underline !important;
+}
+.btn-link:hover {
+  transform: none !important;
+  filter: brightness(1.2) !important;
+}
+
+/* Button Group / Container */
+.buttons,
+.action-buttons,
+.actions-cell,
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.buttons {
+  justify-content: center;
+  margin: var(--space-5) 0;
+}

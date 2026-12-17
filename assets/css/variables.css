@@ -1,0 +1,180 @@
+/**
+ * Sara Tex ERP - Design System Variables & Design Tokens
+ * Centralized Single Source of Truth
+ */
+
+:root {
+  /* =========================================================================
+     1. Spacing Scale
+     ========================================================================= */
+  --space-0: 0px;
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-7: 1.75rem;  /* 28px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+
+  /* =========================================================================
+     2. Border Radius
+     ========================================================================= */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* =========================================================================
+     3. Typography Scale & Fonts
+     ========================================================================= */
+  --font-family-base: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Cairo', 'Tajawal', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.85rem;    /* 13.6px */
+  --font-size-base: 0.95rem;  /* 15.2px */
+  --font-size-md: 1.05rem;    /* 16.8px */
+  --font-size-lg: 1.15rem;    /* 18.4px */
+  --font-size-xl: 1.35rem;    /* 21.6px */
+  --font-size-2xl: 1.6rem;    /* 25.6px */
+  --font-size-3xl: 2rem;      /* 32px */
+  --font-size-4xl: 2.5rem;    /* 40px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* =========================================================================
+     4. Shadows & Elevations
+     ========================================================================= */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.09), 0 4px 8px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 35px rgba(15, 23, 42, 0.12), 0 8px 16px rgba(15, 23, 42, 0.06);
+
+  /* =========================================================================
+     5. Transitions & Animations
+     ========================================================================= */
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* =========================================================================
+     6. Layout Dimensions & Z-Indices
+     ========================================================================= */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 60px;
+  --container-max-width: 1400px;
+  --container-form-max-width: 760px;
+
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-dropdown: 500;
+  --z-sidebar: 1000;
+  --z-header: 1010;
+  --z-backdrop: 1050;
+  --z-modal: 1060;
+  --z-toast: 1100;
+
+  /* =========================================================================
+     7. Standardized Spacing Language Tokens
+     ========================================================================= */
+  --page-padding: var(--space-6);
+  --page-padding-mobile: var(--space-3);
+  --section-gap: var(--space-6);
+  --card-padding: var(--space-5);
+  --form-gap: var(--space-4);
+  --input-gap: var(--space-2);
+  --btn-gap: var(--space-2);
+  --table-cell-padding-y: 11px;
+  --table-cell-padding-x: 14px;
+
+  /* =========================================================================
+     8. Standardized Geometry & Controls
+     ========================================================================= */
+  --border-width: 1px;
+  --border-style: solid;
+
+  --control-height: 42px;
+  --control-height-sm: 34px;
+  --control-height-lg: 48px;
+
+  --input-height: var(--control-height);
+  --input-height-sm: var(--control-height-sm);
+  --input-height-lg: var(--control-height-lg);
+
+  --btn-height: var(--control-height);
+  --btn-height-sm: var(--control-height-sm);
+  --btn-height-lg: var(--control-height-lg);
+
+  --touch-target: 44px;
+
+  /* Elevation scale */
+  --elevation-0: none;
+  --elevation-1: var(--shadow-xs);
+  --elevation-2: var(--shadow-sm);
+  --elevation-3: var(--shadow-md);
+  --elevation-4: var(--shadow-lg);
+
+  /* States & Transitions */
+  --disabled-opacity: 0.58;
+
+  /* =========================================================================
+     9. Backwards-Compatibility Aliases & Component Scale Tokens
+     ========================================================================= */
+  --spacing-xs: var(--space-1);
+  --spacing-sm: var(--space-2);
+  --spacing-md: var(--space-4);
+  --spacing-lg: var(--space-6);
+  --spacing-xl: var(--space-8);
+
+  --border-radius-xs: var(--radius-xs);
+  --border-radius-sm: var(--radius-sm);
+  --border-radius-md: var(--radius-md);
+  --border-radius-lg: var(--radius-lg);
+  --border-radius-xl: var(--radius-xl);
+
+  --primary-color: var(--primary);
+  --primary-color-hover: var(--primary-hover);
+  --text-color: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+  --card-bg: var(--bg-surface);
+  --bg-color: var(--bg-app);
+  --bg-base: var(--bg-app);
+  --bg-surface-elevated: var(--bg-surface);
+  --danger-color: var(--danger);
+  --success-color: var(--success);
+  --warning-color: var(--warning);
+  --info-color: var(--info);
+  --add-color: var(--info);
+  --edit-color: var(--warning);
+  --save-color: var(--success);
+
+  /* User-Controlled Custom Theme Token Hooks */
+  --input-bg: var(--bg-surface);
+  --heading-color: var(--text-primary);
+  --icon-color: var(--primary);
+  --link-color: var(--primary);
+  --accent-color: var(--primary-hover);
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --bg-hover: var(--bg-muted);
+  --focus-ring-color: var(--primary);
+  --print-btn-color: #475569;
+  --print-btn-contrast: #ffffff;
+  --btn-secondary-bg: var(--bg-muted);
+}

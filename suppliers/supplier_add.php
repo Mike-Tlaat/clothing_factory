@@ -1,0 +1,103 @@
+<?php
+require_once __DIR__ . '/../header.php';
+require_once __DIR__ . '/../config.php';
+
+$errors = [];
+$name = '';
+$phone = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+
+    if (empty($name)) {
+        $errors[] = 'يرجى إدخال اسم المورد أو الشركة الموردة.';
+    }
+
+    $cleanPhone = preg_replace('/[\s\-]/', '', $phone);
+    if (!empty($phone) && !preg_match('/^\+?\d{8,16}$/', $cleanPhone)) {
+        $errors[] = 'يرجى إدخال رقم هاتف صالح (8 إلى 16 رقماً).';
+    }
+
+    if (empty($errors)) {
+        try {
+            $stmt = $db->prepare("INSERT INTO suppliers (name, phone) VALUES (?, ?)");
+            $stmt->execute([$name, $cleanPhone ?: $phone]);
+            $_SESSION['success'] = 'تم إضافة المورد بنجاح.';
+            header("Location: supplier_advances.php");
+            exit;
+        } catch (PDOException $e) {
+            file_put_contents(__DIR__ . '/../debug.log', "خطأ في supplier_add.php: " . $e->getMessage() . "\n", FILE_APPEND);
+            $errors[] = 'حدث خطأ في قاعدة البيانات أثناء إضافة المورد: ' . $e->getMessage();
+        }
+    }
+}
+?>
+
+<main class="settings-container">
+    <div class="page-header" style="margin-bottom: var(--spacing-lg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+        <div>
+            <h1 class="page-title" style="display: flex; align-items: center; gap: 10px; margin: 0 0 4px 0; font-size: 1.55rem; font-weight: 800; color: var(--text-color);">
+                <i class="fas fa-user-plus" style="color: var(--primary-color);"></i> إضافة مورد جديد
+            </h1>
+            <p class="page-subtitle" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+                تسجيل بيانات مورد أقمشة، خامات، أو مستلزمات إنتاج لربطه بحسابات السُلف والديون
+            </p>
+        </div>
+        <div class="top-actions">
+            <a href="supplier_advances.php" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
+                <i class="fas fa-arrow-right"></i> <span>رجوع لقائمة الموردين</span>
+            </a>
+        </div>
+    </div>
+
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-danger" style="margin-bottom: var(--spacing-lg); padding: var(--spacing-md); border-radius: var(--border-radius-md); background: var(--danger-light); border: 1px solid var(--danger-border); color: var(--danger); display: flex; align-items: flex-start; gap: 10px;">
+            <i class="fas fa-exclamation-triangle" style="margin-top: 3px;"></i>
+            <div>
+                <?php foreach ($errors as $error): ?>
+                    <p style="margin: 0 0 4px 0;"><?php echo htmlspecialchars($error); ?></p>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <div class="card" style="max-width: 640px; margin: 0 auto; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow-sm); overflow: hidden;">
+        <div class="card-header" style="padding: 16px 20px; background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-truck-loading" style="color: var(--primary-color); font-size: 1.15rem;"></i>
+            <h2 style="margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--text-color);">
+                بيانات المورد
+            </h2>
+        </div>
+        <div class="card-body" style="padding: 24px 22px;">
+            <form method="POST" action="supplier_add.php">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="name" style="display: block; margin-bottom: 8px; font-weight: 700; color: var(--text-color); font-size: 0.92rem;">
+                        <i class="fas fa-user-tie" style="color: var(--primary-color); margin-inline-end: 6px;"></i> اسم المورد / الشركة <span style="color: var(--danger);">*</span>
+                    </label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="أدخل اسم المورد أو الشركة..." value="<?php echo htmlspecialchars($name); ?>" required autofocus
+                        style="width: 100%; height: 42px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); padding: 0 14px; font-size: 0.95rem;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="phone" style="display: block; margin-bottom: 8px; font-weight: 700; color: var(--text-color); font-size: 0.92rem;">
+                        <i class="fas fa-phone" style="color: var(--primary-color); margin-inline-end: 6px;"></i> رقم هاتف المورد (اختياري)
+                    </label>
+                    <input type="text" id="phone" name="phone" class="form-control" placeholder="مثال: 01012345678" value="<?php echo htmlspecialchars($phone); ?>"
+                        style="width: 100%; height: 42px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); padding: 0 14px; font-size: 0.95rem;">
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center; justify-content: flex-start; padding-top: 8px; border-top: 1px solid var(--border-color-subtle);">
+                    <button type="submit" class="btn btn-primary" style="height: 42px; padding: 0 24px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700;">
+                        <i class="fas fa-save"></i> <span>حفظ المورد</span>
+                    </button>
+                    <a href="supplier_advances.php" class="btn btn-secondary" style="height: 42px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
+                        <i class="fas fa-times"></i> <span>إلغاء</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<?php require_once __DIR__ . '/../footer.php'; ?>

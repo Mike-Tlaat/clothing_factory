@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="/assets/js/html-to-image.min.js"></script>
+<style>
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; }
+.card { width: 900px; padding: 30px; background: #fff; border: 1px solid #cbd5e1; }
+</style>
+</head>
+<body>
+<div id="target" class="card">
+  <h2>فاتورة مبيعات #270</h2>
+  <p>العميل المكرم: <strong>أ/ أيمن محمد (01012345678)</strong></p>
+  <p>اسم الصنف: <strong>Polo Shirt صيفي 100% قطن</strong> - كود: PRD-001</p>
+  <p>الصافي: <strong>411,048.00 ج.م</strong></p>
+</div>
+<textarea id="output" style="width:100%;height:300px;"></textarea>
+<script>
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const dataUrl = await htmlToImage.toPng(document.getElementById('target'), {
+      pixelRatio: 2,
+      backgroundColor: '#ffffff'
+    });
+    document.getElementById('output').textContent = dataUrl;
+  } catch(e) {
+    document.getElementById('output').textContent = 'ERROR:' + e.message;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/**
+ * Sara Tex ERP - Unified Master Stylesheet (Single Source of Truth)
+ * Built with modular CSS Architecture located in /assets/css/
+ * Version: 2026.10.08.v5-sidebar-width
+ */
+
+@import url('assets/css/variables.css');
+@import url('assets/css/themes.css');
+@import url('assets/css/reset.css');
+@import url('assets/css/typography.css');
+@import url('assets/css/layout.css');
+@import url('assets/css/buttons.css');
+@import url('assets/css/forms.css');
+@import url('assets/css/tables.css');
+@import url('assets/css/components.css');
+@import url('assets/css/app-bar.css');
+@import url('assets/css/responsive.css');
+@import url('assets/css/print.css');

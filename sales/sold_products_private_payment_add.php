@@ -1,0 +1,115 @@
+<?php
+require_once __DIR__ . '/../header.php';
+require_once __DIR__ . '/../config.php';
+
+$client_id = intval($_GET['client_id'] ?? 0);
+$errors = [];
+
+try {
+  if ($client_id <= 0) {
+    throw new Exception('بيانات غير مكتملة.');
+  }
+
+  $client_stmt = $db->prepare("SELECT id, name, phone FROM special_clients WHERE id = ?");
+  $client_stmt->execute([$client_id]);
+  $client = $client_stmt->fetch(PDO::FETCH_ASSOC);
+  if (!$client) {
+    throw new Exception('العميل غير موجود.');
+  }
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $amount = floatval($_POST['amount'] ?? 0);
+    $notes = trim($_POST['notes'] ?? '');
+    $entry_date = $_POST['entry_date'] ?? date('Y-m-d');
+    $date_obj = DateTime::createFromFormat('Y-m-d', $entry_date);
+    if (!$date_obj || $date_obj->format('Y-m-d') !== $entry_date) {
+      $errors[] = 'يرجى إدخال تاريخ صحيح.';
+    }
+
+    if ($amount > 0 && empty($errors)) {
+      $created_at = $entry_date . ' ' . date('H:i:s');
+      $stmt = $db->prepare("INSERT INTO special_client_account_entries (client_id, entry_type, direction, amount, notes, created_at) VALUES (?, 'payment', 'credit', ?, ?, ?)");
+      $stmt->execute([$client_id, $amount, $notes, $created_at]);
+      header("Location: sold_products_private_accounts.php?client_id=$client_id");
+      exit;
+    }
+    if ($amount <= 0) {
+      $errors[] = 'يرجى إدخال مبلغ صحيح أكبر من صفر.';
+    }
+  }
+} catch (Exception $e) {
+  file_put_contents(__DIR__ . '/../debug.log', "خطأ في sold_products_private_payment_add.php: " . $e->getMessage() . "\n", FILE_APPEND);
+  $errors[] = $e->getMessage();
+}
+?>
+
+<main class="settings-container sold-products-private-payment-add-page">
+  <?php if (!empty($errors)): ?>
+    <div class="alert alert-danger mb-4">
+      <i class="fas fa-exclamation-triangle"></i>
+      <div>
+        <?php foreach ($errors as $error): ?>
+          <p class="mb-1"><?php echo htmlspecialchars($error); ?></p>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  <?php endif; ?>
+
+  <?php if (!empty($client)): ?>
+    <header class="page-header">
+      <div class="page-header-content">
+        <h1>
+          <i class="fas fa-hand-holding-usd text-primary"></i>
+          تسجيل سداد نقدي: <?php echo htmlspecialchars($client['name']); ?>
+        </h1>
+        <p class="subtitle">إضافة دفعة نقدية تقلل المبلغ المطلوب من العميل</p>
+      </div>
+      <div class="page-actions">
+        <a href="sold_products_private_accounts.php?client_id=<?php echo urlencode($client_id); ?>"
+          class="btn btn-secondary">
+          <i class="fas fa-arrow-right"></i> رجوع لكشف الحساب
+        </a>
+      </div>
+    </header>
+
+    <section class="card mb-4">
+      <div class="card-header"
+        style="border-bottom: 1px solid var(--border-color, #e2e8f0); padding-bottom: 12px; margin-bottom: 16px;">
+        <h2 style="font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-receipt text-primary"></i> بيانات الدفعة المسددة
+        </h2>
+      </div>
+
+      <form method="POST" class="form-grid">
+        <div class="form-group">
+          <label for="entry_date"><i class="fas fa-calendar-alt"></i> تاريخ السداد <span
+              class="text-danger">*</span></label>
+          <input type="date" id="entry_date" name="entry_date" required
+            value="<?php echo htmlspecialchars($_POST['entry_date'] ?? date('Y-m-d')); ?>">
+        </div>
+
+        <div class="form-group">
+          <label for="amount"><i class="fas fa-coins"></i> المبلغ المدفوع (ج.م) <span class="text-danger">*</span></label>
+          <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="مثال: 5000.00" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes"><i class="fas fa-comment"></i> البيان / ملاحظات الدفعة (اختياري)</label>
+          <textarea id="notes" name="notes" placeholder="مثال: دفعة كاش، تحويل بنكي، إيصال رقم..."></textarea>
+        </div>
+
+        <div class="form-actions full-width" style="margin-top: 10px; display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> حفظ الدفعة وقيدها بالحساب
+          </button>
+          <a href="sold_products_private_accounts.php?client_id=<?php echo urlencode($client_id); ?>"
+            class="btn btn-secondary">
+            إلغاء
+          </a>
+        </div>
+      </form>
+    </section>
+  <?php endif; ?>
+</main>
+
+<?php require_once __DIR__ . '/../footer.php'; ?>

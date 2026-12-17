@@ -1,0 +1,363 @@
+/**
+ * Sara Tex ERP - High-Density Enterprise Table System
+ * Crisp tabular numbers, sticky headers, responsive horizontal scroll, subtle hover
+ */
+
+/* =========================================================================
+   1. Table Container (Card Wrapper)
+   ========================================================================= */
+.table-card,
+.table-wrap:not(.invoice-table-wrap),
+.table-container:not(.invoice-table-wrap),
+.table-responsive:not(.invoice-table-wrap),
+.card:has(> table):not(.invoice-sheet),
+.card:has(> .table-wrap):not(.invoice-sheet),
+.box:has(> table):not(.invoice-sheet),
+.panel:has(> table):not(.invoice-sheet),
+form:has(> table) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-5);
+  box-sizing: border-box;
+}
+
+/* Eliminate nested table container framing when already inside a card, panel, box, or section */
+.card > .table-wrap,
+.card > .table-container,
+.card > .table-responsive,
+.table-card > .table-wrap,
+.table-card > .table-container,
+.table-card > .table-responsive,
+.panel > .table-wrap,
+.panel > .table-container,
+.panel > .table-responsive,
+.box > .table-wrap,
+.box > .table-container,
+.box > .table-responsive,
+.card-body > .table-wrap,
+.card-body > .table-container,
+.card-body > .table-responsive,
+.ui-card > .table-wrap,
+.ui-card > .table-container,
+.ui-card > .table-responsive,
+.settings-card > .table-wrap,
+.settings-card > .table-container,
+.settings-card > .table-responsive {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+/* Flush integration for tables inside cards to avoid redundant padding & double framing */
+.card.table-card,
+.card:has(> .table-wrap):not(.invoice-sheet),
+.card:has(> .table-container):not(.invoice-sheet) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card:has(> table):not(.invoice-sheet) {
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.card:has(> .table-wrap) > .card-header,
+.card:has(> .table-container) > .card-header,
+.card:has(> table) > .card-header,
+.card:has(> .table-wrap) > .card-header-flex,
+.card:has(> .table-container) > .card-header-flex,
+.card:has(> table) > .card-header-flex {
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Scrollbar for wide tables */
+.table-responsive::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+.table-responsive::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb {
+  background: var(--border-color-strong);
+  border-radius: var(--radius-full);
+}
+
+/* =========================================================================
+   2. Main Table Styles
+   ========================================================================= */
+table,
+.data-table,
+.summary-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  color: var(--text-primary);
+  background-color: transparent;
+}
+
+.employees-data-table {
+  table-layout: fixed;
+}
+
+.employees-data-table th,
+.employees-data-table td {
+  overflow-wrap: anywhere;
+}
+
+.employees-data-table th:nth-child(1),
+.employees-data-table td:nth-child(1) {
+  width: 80px;
+}
+
+.employees-data-table th:nth-child(10),
+.employees-data-table td:nth-child(10) {
+  width: 160px;
+}
+
+.employees-data-table th:nth-child(11),
+.employees-data-table td:nth-child(11) {
+  width: 140px;
+}
+
+th,
+td {
+  padding: var(--table-cell-padding-y, 11px) var(--table-cell-padding-x, 14px);
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+}
+
+td {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Header Cells */
+th {
+  background-color: var(--primary);
+  color: var(--primary-contrast);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+th i {
+  margin-left: 4px;
+  opacity: 0.9;
+}
+
+/* First & Last Column Radii for Card View */
+.table-card > table > thead > tr:first-child > th:first-child,
+.table-wrap > table > thead > tr:first-child > th:first-child {
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+.table-card > table > thead > tr:first-child > th:last-child,
+.table-wrap > table > thead > tr:first-child > th:last-child {
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+}
+
+/* Row Hover & Striping */
+tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+tbody tr:hover td {
+  background-color: var(--primary-light);
+}
+
+/* Optional Striping */
+table.table-striped tbody tr:nth-of-type(even) td {
+  background-color: var(--bg-subtle);
+}
+table.table-striped tbody tr:nth-of-type(even):hover td {
+  background-color: var(--primary-light);
+}
+
+/* Last Row */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Selected Row State */
+tr.selected-row td,
+tr.active-row td,
+tr[aria-selected="true"] td {
+  background-color: var(--primary-subtle) !important;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Status Rows States */
+tr.row-success td {
+  background-color: var(--success-light) !important;
+}
+tr.row-warning td {
+  background-color: var(--warning-light) !important;
+}
+tr.row-danger td {
+  background-color: var(--danger-light) !important;
+}
+tr.row-info td {
+  background-color: var(--info-light) !important;
+}
+
+/* Table Loading State */
+.table-loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* =========================================================================
+   3. Summary & Footer Rows
+   ========================================================================= */
+tfoot tr td,
+tr.total td,
+tr.summary-row td {
+  background-color: var(--bg-subtle);
+  font-weight: var(--font-weight-extrabold);
+  border-top: 2px solid var(--border-color-strong);
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+}
+
+/* =========================================================================
+   4. Cell Specific Alignments & Content
+   ========================================================================= */
+.notes-td,
+td.notes,
+td.desc {
+  text-align: right !important;
+  direction: rtl;
+  min-width: 140px;
+  max-width: 420px;
+  white-space: normal;
+  word-break: break-word;
+  vertical-align: middle;
+}
+
+th.notes-th,
+th.notes {
+  min-width: 140px;
+  text-align: right;
+}
+
+td.text-right,
+th.text-right {
+  text-align: right;
+}
+
+td.text-left,
+th.text-left {
+  text-align: left;
+}
+
+/* Numeric Financial Values in Tables */
+td.amount,
+td.price,
+td.total,
+td.number,
+.c-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Action Buttons inside Table Cells */
+.actions-cell,
+.action-buttons,
+td .action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.actions-cell .btn,
+.action-buttons .btn,
+td .btn {
+  height: 32px;
+  min-width: unset;
+  padding: 0 12px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-sm);
+  gap: 6px;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.actions-cell .btn i,
+.action-buttons .btn i,
+td .btn i {
+  font-size: 0.9em;
+  transition: transform var(--transition-fast);
+}
+
+.actions-cell .btn:hover i,
+.action-buttons .btn:hover i,
+td .btn:hover i {
+  transform: scale(1.15);
+}
+
+
+
+/* Empty State inside Tables */
+td.empty-state,
+.table-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: var(--space-8) var(--space-4) !important;
+  font-weight: var(--font-weight-medium);
+}
+
+/* =========================================================================
+   5. LTR Bidirectional Support for Tables
+   ========================================================================= */
+[dir="ltr"] th i {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+[dir="ltr"] .table-card > table > thead > tr:first-child > th:first-child,
+[dir="ltr"] .table-wrap > table > thead > tr:first-child > th:first-child {
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+  border-top-right-radius: 0;
+}
+
+[dir="ltr"] .table-card > table > thead > tr:first-child > th:last-child,
+[dir="ltr"] .table-wrap > table > thead > tr:first-child > th:last-child {
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+  border-top-left-radius: 0;
+}
+
+[dir="ltr"] td.notes,
+[dir="ltr"] td.desc,
+[dir="ltr"] .notes-td {
+  text-align: left !important;
+  direction: ltr;
+}
+
+[dir="ltr"] th.notes,
+[dir="ltr"] th.notes-th {
+  text-align: left;
+}

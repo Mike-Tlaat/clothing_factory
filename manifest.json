@@ -1,0 +1,25 @@
+{
+    "name": "<?php echo htmlspecialchars($factory_name); ?>",
+    "short_name": "<?php echo htmlspecialchars($factory_name); ?>",
+    "start_url": "/daily_expenses_index.php",
+    "display": "standalone",
+    "background_color": "#f0f4f8",
+    "theme_color": "<?php echo $theme_color; ?>",
+    "icons": [
+        {
+            "src": "/11223.ico",
+            "sizes": "180x180",
+            "type": "image/x-icon"
+        },
+        {
+            "src": "/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
